@@ -1,0 +1,24 @@
+{
+  "name": "crop-smart-soil-monitoring",
+  "version": "3.1.0",
+  "description": "CROP SMART - ESP32 Smart Agriculture and Live Soil Monitoring System",
+  "main": "server/dashboard_server.js",
+  "scripts": {
+    "start": "node server/dashboard_server.js",
+    "dev": "node server/dashboard_server.js",
+    "mock": "node server/mock_esp32_http_server.js",
+    "test": "node test/integration_test.js"
+  },
+  "keywords": [
+    "esp32",
+    "crop-smart",
+    "smart-agriculture",
+    "soil-moisture",
+    "iot",
+    "crop-recommendation",
+    "dashboard",
+    "dht11"
+  ],
+  "author": "CROP SMART Team",
+  "license": "MIT"
+}

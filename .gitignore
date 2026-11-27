@@ -1,0 +1,27 @@
+# Python virtual environment & cache
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Node.js dependencies & logs
+node_modules/
+npm-debug.log*
+
+# Backup files
+*.orig_bak
+*.bak
+*~
+
+# Compiled binaries & object files
+ml/verify_c_model
+*.o
+*.out
+*.elf
+*.bin
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

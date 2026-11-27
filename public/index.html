@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#10B981">
+  <title>CROP SMART — Smart Agriculture</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <!-- 1. Left Icon Strip (56px) -->
+  <aside class="icon-strip">
+    <div class="icon-strip-top">
+      <div class="brand-mark" onclick="switchTab('overview')" title="CROP SMART — Smart Agriculture">
+        <!-- Sprout / Leaf Icon -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
+      </div>
+
+      <!-- Quick Section Shortcuts -->
+      <button class="icon-strip-btn active" id="strip-overview" onclick="switchTab('overview')" title="Overview">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+        </svg>
+      </button>
+
+      <button class="icon-strip-btn" id="strip-monitoring" onclick="switchTab('monitoring')" title="Live Monitoring">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+      </button>
+
+      <button class="icon-strip-btn" id="strip-recommendation" onclick="switchTab('recommendation')" title="Crop Recommendation">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 14a4 4 0 1 1 4-4 4 4 0 0 1-4 4z"/>
+        </svg>
+      </button>
+
+      <button class="icon-strip-btn" id="strip-soil" onclick="switchTab('soil')" title="Soil Analytics">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+        </svg>
+      </button>
+
+      <button class="icon-strip-btn" id="strip-environment" onclick="switchTab('environment')" title="Environmental Analytics">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+        </svg>
+      </button>
+
+      <button class="icon-strip-btn" id="strip-model" onclick="switchTab('model')" title="ML Model Information">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+        </svg>
+      </button>
+
+      <button class="icon-strip-btn" id="strip-device" onclick="switchTab('device')" title="Device Management">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </button>
+
+      <button class="icon-strip-btn" id="strip-settings" onclick="switchTab('settings')" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="icon-strip-bottom">
+      <div class="user-avatar-pill" title="CROP SMART AI Node">CS</div>
+    </div>
+  </aside>
+
+  <!-- Mobile Overlay -->
+  <div id="mobileOverlay" class="mobile-overlay" onclick="toggleSidebar(false)"></div>
+
+  <!-- 2. Left Navigation Sidebar (240px) -->
+  <aside id="sidebar" class="sidebar">
+    <div>
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <span style="display:flex; align-items:center; gap:8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+            CROP SMART
+          </span>
+          <span class="badge-ai-pill">ESP32 ML</span>
+        </div>
+        <div class="sidebar-subtitle">Smart Agriculture & Crop AI</div>
+      </div>
+
+      <div class="nav-section-title">Telemetry & Realtime</div>
+      <ul class="nav-list">
+        <li>
+          <a class="nav-item active" id="nav-overview" onclick="switchTab('overview')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+            </svg>
+            Overview
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" id="nav-monitoring" onclick="switchTab('monitoring')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            Live Monitoring
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" id="nav-soil" onclick="switchTab('soil')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+            </svg>
+            Soil Analytics
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" id="nav-environment" onclick="switchTab('environment')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+            </svg>
+            Environmental Analytics
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-section-title" style="margin-top: 14px;">On-Device Intelligence</div>
+      <ul class="nav-list">
+        <li>
+          <a class="nav-item nav-highlight" id="nav-recommendation" onclick="switchTab('recommendation')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 14a4 4 0 1 1 4-4 4 4 0 0 1-4 4z"/>
+            </svg>
+            Crop Recommendation
+            <span class="nav-pill-badge">AI</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" id="nav-model" onclick="switchTab('model')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+            </svg>
+            ML Model Info
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-section-title" style="margin-top: 14px;">System & Hardware</div>
+      <ul class="nav-list">
+        <li>
+          <a class="nav-item" id="nav-device" onclick="switchTab('device')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            Device Management
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" id="nav-settings" onclick="switchTab('settings')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            Settings
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Sidebar Bottom Device Status -->
+    <div class="sidebar-bottom">
+      <div class="status-pill-badge">
+        <span id="sidebarStatusDot" class="status-dot-circle reconnecting"></span>
+        <span id="sidebarStatusText">Connecting...</span>
+      </div>
+
+      <button class="sidebar-footer-btn" onclick="retryConnection()" title="Trigger immediate telemetry update">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 21h5v-5"/>
+        </svg>
+        Poll Now
+      </button>
+    </div>
+  </aside>
+
+  <!-- 3. Main Content Wrapper -->
+  <div class="main-wrapper">
+    <!-- Top Header Bar -->
+    <header class="top-header">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <button class="mobile-menu-toggle" onclick="toggleSidebar(true)" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="breadcrumb-area">
+          <span style="font-weight:700; color:#059669;">CROP SMART</span>
+          <span>/</span>
+          <strong id="activeBreadcrumb">Overview</strong>
+        </div>
+      </div>
+
+      <!-- Header Node Address & Controls -->
+      <div class="header-controls">
+        <div class="ip-pill-box">
+          <span class="ip-pill-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
+            </svg>
+            ESP32 Node:
+          </span>
+          <input type="text" id="ipInputHeader" class="ip-input" placeholder="http://192.168.4.1" title="ESP32 IP or URL" />
+          <button class="header-btn header-btn-primary" onclick="saveEsp32Ip(document.getElementById('ipInputHeader').value)" title="Connect to ESP32">
+            Save
+          </button>
+        </div>
+
+        <button class="header-btn" onclick="retryConnection()" title="Retry connection">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+          Sync
+        </button>
+
+        <button class="header-btn" onclick="switchTab('recommendation')" title="Open AI Crop Recommendation">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 14a4 4 0 1 1 4-4 4 4 0 0 1-4 4z"/>
+          </svg>
+          Predict
+        </button>
+      </div>
+    </header>
+
+    <!-- Disconnection / Stale Data Banner -->
+    <div id="staleBanner" class="stale-banner">
+      <div class="stale-banner-content">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <span id="staleBannerMsg">Disconnected from ESP32. Displaying cached readings. Polling to reconnect...</span>
+      </div>
+      <button class="header-btn" onclick="retryConnection()">Reconnect</button>
+    </div>
+
+    <!-- Content Body -->
+    <main class="content-body">
+      <!-- Title & Time Badge Row -->
+      <div class="page-title-row">
+        <div>
+          <h1 class="page-title" id="pageHeading">Smart Soil & Agriculture Analytics</h1>
+          <p class="page-subtitle" id="pageSubHeading">Real-time agricultural telemetry & on-device machine learning</p>
+        </div>
+
+        <div class="date-filter-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span id="lastUpdatedBadge">Connecting...</span>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- SECTION 1: OVERVIEW PAGE                                       -->
+      <!-- ============================================================== -->
+      <section id="tab-overview" class="tab-view active">
+        <!-- Top 4 Metric KPI Cards -->
+        <div class="top-cards-row">
+          <!-- Card 1: Soil Moisture -->
+          <div class="metric-card" id="cardSoil">
+            <span class="stale-watermark">Cached</span>
+            <div class="metric-card-header">
+              <span class="metric-label">
+                Soil Moisture
+                <svg class="info-tooltip-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </span>
+              <span class="card-badge-pill" id="badgeSoil">Sensor Active</span>
+            </div>
+            <div class="metric-card-body">
+              <div class="metric-icon-box blue-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                </svg>
+              </div>
+              <div id="topSoilDisplay">
+                <span id="topSoilVal" class="metric-card-value">--</span><span class="metric-unit">%</span>
+              </div>
+            </div>
+            <div class="metric-card-footer">
+              <span>Condition: <strong id="topSoilStatus">--</strong></span>
+              <span>Raw ADC: <strong id="topSoilRaw">--</strong></span>
+            </div>
+          </div>
+
+          <!-- Card 2: Ambient Temperature -->
+          <div class="metric-card" id="cardTemp">
+            <span class="stale-watermark">Cached</span>
+            <div class="metric-card-header">
+              <span class="metric-label">
+                Temperature
+                <svg class="info-tooltip-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </span>
+              <span class="card-badge-pill" id="badgeTemp">DHT11</span>
+            </div>
+            <div class="metric-card-body">
+              <div class="metric-icon-box amber-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+                </svg>
+              </div>
+              <div id="topTempDisplay">
+                <span id="topTempVal" class="metric-card-value">--</span><span class="metric-unit">°C</span>
+              </div>
+            </div>
+            <div class="metric-card-footer">
+              <span>Sensor: <strong>DHT11 (GPIO 4)</strong></span>
+              <span id="topTempStatus">--</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Air Humidity -->
+          <div class="metric-card" id="cardHum">
+            <span class="stale-watermark">Cached</span>
+            <div class="metric-card-header">
+              <span class="metric-label">
+                Air Humidity
+                <svg class="info-tooltip-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </span>
+              <span class="card-badge-pill" id="badgeHum">DHT11</span>
+            </div>
+            <div class="metric-card-body">
+              <div class="metric-icon-box emerald-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                  <path d="M8.5 14a3.5 3.5 0 0 0 7 0"/>
+                </svg>
+              </div>
+              <div id="topHumDisplay">
+                <span id="topHumVal" class="metric-card-value">--</span><span class="metric-unit">%</span>
+              </div>
+            </div>
+            <div class="metric-card-footer">
+              <span>Comfort: <strong id="topHumStatus">--</strong></span>
+              <span>Optimal: 40-70%</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Latest Crop Recommendation -->
+          <div class="metric-card card-ai-highlight" id="cardLatestCrop" onclick="switchTab('recommendation')">
+            <div class="metric-card-header">
+              <span class="metric-label">
+                AI Crop Recommendation
+                <svg class="info-tooltip-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </span>
+              <span class="card-badge-pill badge-green">On-Device ML</span>
+            </div>
+            <div class="metric-card-body">
+              <div class="metric-icon-box purple-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 14a4 4 0 1 1 4-4 4 4 0 0 1-4 4z"/>
+                </svg>
+              </div>
+              <div>
+                <span id="topCropVal" class="metric-card-value text-crop-highlight">Ready</span>
+              </div>
+            </div>
+            <div class="metric-card-footer">
+              <span>Model: <strong id="topCropModel">v2.0 Decision Tree</strong></span>
+              <span>Tap to Predict &rarr;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Central ESP32 Device Connection Panel -->
+        <div class="connection-action-divider">
+          <div class="connection-panel-card">
+            <div class="connection-left-meta">
+              <div class="conn-icon-circle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="conn-title" id="overviewConnTitle">ESP32 SoftAP Active — SSID: <strong>soil</strong> (Password: 12345678)</div>
+                <div class="conn-sub" id="overviewConnSub">Direct standalone node at <strong>http://192.168.4.1/</strong> (Zero cloud / no router needed)</div>
+              </div>
+            </div>
+            <div class="conn-right-actions">
+              <span class="tag-status-pill green-pill" id="overviewTagStatus">Online</span>
+              <button class="btn-clean-action" onclick="switchTab('device')">Device Settings</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Semicircular Circular Gauges & Raw Counts -->
+        <div class="lower-grid">
+          <!-- Soil Moisture Gauge -->
+          <div class="gauge-card">
+            <div class="gauge-card-header">
+              <span class="metric-label">
+                Soil Moisture Gauge
+                <svg class="info-tooltip-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </span>
+              <span class="gauge-range-tag">0 - 100%</span>
+            </div>
+            <div class="gauge-center-wrapper">
+              <svg class="gauge-svg" viewBox="0 0 200 110">
+                <path class="gauge-bg-path" d="M 20 100 A 80 80 0 0 1 180 100" />
+                <path id="soilGaugeArc" class="gauge-fill-path" d="M 20 100 A 80 80 0 0 1 180 100" />
+              </svg>
+              <div class="gauge-data-center">
+                <div id="gaugeSoilNumber" class="gauge-val-big">--%</div>
+                <div id="gaugeSoilLabel" class="gauge-label-sub">Condition</div>
+              </div>
+            </div>
+            <div class="metric-card-footer">
+              <span>Thresholds: <strong>&lt;25% Dry | &gt;75% Saturated</strong></span>
+            </div>
+          </div>
+
+          <!-- Raw Sensor ADC Card -->
+          <div class="center-metric-card">
+            <div class="gauge-card-header">
+              <span class="metric-label">
+                Raw Probe ADC Counts
+                <svg class="info-tooltip-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </span>
+              <span class="gauge-range-tag">GPIO 34</span>
+            </div>
+            <div class="center-metric-body">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+              <span id="centerRawValue" class="center-metric-number">--</span>
+            </div>
+            <div class="metric-card-footer">
+              <span>Calibration: <strong>Dry: 3000 | Water: 1300</strong></span>
+              <span>12-bit ADC</span>
+            </div>
+          </div>
+
+          <!-- Air Humidity Semicircular Gauge -->
+          <div class="gauge-card">
+            <div class="gauge-card-header">
+              <span class="metric-label">
+                Relative Humidity Gauge
+                <svg class="info-tooltip-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </span>
+              <span class="gauge-range-tag">DHT11</span>
+            </div>
+            <div class="gauge-center-wrapper">
+              <svg class="gauge-svg" viewBox="0 0 200 110">
+                <path class="gauge-bg-path" d="M 20 100 A 80 80 0 0 1 180 100" />
+                <path id="humGaugeArc" class="gauge-fill-path" d="M 20 100 A 80 80 0 0 1 180 100" />
+              </svg>
+              <div class="gauge-data-center">
+                <div id="gaugeHumNumber" class="gauge-val-big">--%</div>
+                <div class="gauge-label-sub">Air Moisture</div>
+              </div>
+            </div>
+            <div class="metric-card-footer">
+              <span>Agronomic target: <strong>40% - 70%</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Telemetry History Chart -->
+        <div class="lower-grid" style="margin-top: 16px;">
+          <!-- Soil Target Health -->
+          <div class="target-val-card">
+            <div class="gauge-card-header">
+              <span class="metric-label">Agronomic Target</span>
+            </div>
+            <div class="target-number-row">
+              <span id="targetCurrentVal" class="target-primary">--%</span>
+              <span class="target-secondary">/ 60% optimal</span>
+            </div>
+            <div class="impact-pill">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              <span>Field moisture within optimal root zone</span>
+            </div>
+            <div class="metric-card-footer">
+              <span>Automatic Soil Probe Diagnostics</span>
+            </div>
+          </div>
+
+          <!-- Session Telemetry Sparkline -->
+          <div class="history-card-wide">
+            <div class="history-card-header">
+              <span class="metric-label">Live Session Telemetry</span>
+              <div class="history-legend">
+                <div class="legend-item"><span class="legend-indicator" style="background:var(--blue-accent);"></span> Soil %</div>
+                <div class="legend-item"><span class="legend-indicator" style="background:var(--amber);"></span> Temp °C</div>
+                <div class="legend-item"><span class="legend-indicator" style="background:var(--emerald);"></span> Hum %</div>
+              </div>
+            </div>
+            <div class="chart-container">
+              <svg id="sessionChartSvg" class="chart-svg-main" viewBox="0 0 500 130" preserveAspectRatio="none">
+                <line x1="0" y1="20" x2="500" y2="20" stroke="#F3F4F6" stroke-width="1"/>
+                <line x1="0" y1="65" x2="500" y2="65" stroke="#F3F4F6" stroke-width="1"/>
+                <line x1="0" y1="110" x2="500" y2="110" stroke="#F3F4F6" stroke-width="1"/>
+                <path id="chartSoilPath" fill="none" stroke="var(--blue-accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d=""/>
+                <path id="chartTempPath" fill="none" stroke="var(--amber)" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round" d=""/>
+                <path id="chartHumPath" fill="none" stroke="var(--emerald)" stroke-width="1.8" stroke-linecap="round" d=""/>
+              </svg>
+              <div id="chartEmptyMessage" class="empty-state-message">
+                Awaiting telemetry samples from ESP32 node...
+              </div>
+            </div>
+            <div class="metric-card-footer">
+              <span>Rolling window: Last 25 live samples</span>
+              <span id="chartSampleCount">0 samples</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- SECTION 2: LIVE MONITORING                                     -->
+      <!-- ============================================================== -->
+      <section id="tab-monitoring" class="tab-view">
+        <div class="card-section">
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-heading">Live Telemetry Feeds</h2>
+              <p class="section-sub">Real-time sampling from physical sensor array with historical logs</p>
+            </div>
+            <div class="action-buttons-group">
+              <button class="btn-clean-action" onclick="clearTelemetryHistory()">Clear Buffer</button>
+              <button class="btn-primary-action" onclick="retryConnection()">Refresh Readings</button>
+            </div>
+          </div>
+
+          <div class="telemetry-table-wrapper">
+            <table class="modern-data-table" id="telemetryHistoryTable">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Soil Moisture (%)</th>
+                  <th>Raw ADC (Counts)</th>
+                  <th>Temperature (°C)</th>
+                  <th>Humidity (%)</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="telemetryTableBody">
+                <tr><td colspan="6" class="text-center-muted">No telemetry records logged yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- SECTION 3: CROP RECOMMENDATION WORKSPACE (AI ENGINE)           -->
+      <!-- ============================================================== -->
+      <section id="tab-recommendation" class="tab-view">
+        <div class="card-section">
+          <div class="section-header-row">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <h2 class="section-heading">On-Device Crop Recommendation</h2>
+                <span class="badge-ai-pill">22 Crop Classes</span>
+              </div>
+              <p class="section-sub">
+                Trained Decision Tree inference executed directly on ESP32 flash memory. No internet or external server required.
+              </p>
+            </div>
+            <div class="model-badge-box">
+              <span class="tag-status-pill green-pill">Model: v2.0 Embedded Tree</span>
+              <span class="tag-status-pill blue-pill">Test Acc: 97.95%</span>
+            </div>
+          </div>
+
+          <!-- Feature Integrity Notice -->
+          <div class="info-alert-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <div>
+              <strong>Sensor & Feature Integrity Protocol:</strong>
+              Temperature and humidity are automatically populated from the live DHT11 sensor when available.
+              Nitrogen, Phosphorus, Potassium, Soil pH, and Rainfall are not measured by the current physical sensor array and must be entered manually from soil testing or regional meteorological data.
+              <em>Note: Soil moisture is not a substitute for rainfall.</em>
+            </div>
+          </div>
+
+          <!-- Quick Test Profile Presets -->
+          <div class="preset-pills-row">
+            <span class="preset-label">Quick Benchmark Profiles:</span>
+            <button class="preset-btn" onclick="applyCropPreset('rice')">Rice Profile</button>
+            <button class="preset-btn" onclick="applyCropPreset('apple')">Apple Profile</button>
+            <button class="preset-btn" onclick="applyCropPreset('coffee')">Coffee Profile</button>
+            <button class="preset-btn" onclick="applyCropPreset('cotton')">Cotton Profile</button>
+            <button class="preset-btn" onclick="applyCropPreset('chickpea')">Chickpea Profile</button>
+            <button class="preset-btn" onclick="applyCropPreset('maize')">Maize Profile</button>
+          </div>
+
+          <!-- 7 Input Features Grid -->
+          <form id="cropPredictForm" onsubmit="handleCropPredictSubmit(event)">
+            <div class="features-form-grid">
+              <!-- 1. Nitrogen (N) -->
+              <div class="feature-input-card">
+                <div class="feature-card-header">
+                  <label for="inputN" class="feature-title">Nitrogen (N)</label>
+                  <span class="source-tag manual-tag" id="tagSourceN">Manual Entry</span>
+                </div>
+                <div class="feature-input-row">
+                  <input type="number" step="1" min="0" max="140" id="inputN" class="feature-field" placeholder="e.g. 90" required />
+                  <span class="feature-unit">kg/ha</span>
+                </div>
+                <div class="feature-hint">Dataset range: 0 – 140 kg/ha</div>
+                <div class="feature-warning" id="warnN"></div>
+              </div>
+
+              <!-- 2. Phosphorus (P) -->
+              <div class="feature-input-card">
+                <div class="feature-card-header">
+                  <label for="inputP" class="feature-title">Phosphorus (P)</label>
+                  <span class="source-tag manual-tag" id="tagSourceP">Manual Entry</span>
+                </div>
+                <div class="feature-input-row">
+                  <input type="number" step="1" min="5" max="145" id="inputP" class="feature-field" placeholder="e.g. 42" required />
+                  <span class="feature-unit">kg/ha</span>
+                </div>
+                <div class="feature-hint">Dataset range: 5 – 145 kg/ha</div>
+                <div class="feature-warning" id="warnP"></div>
+              </div>
+
+              <!-- 3. Potassium (K) -->
+              <div class="feature-input-card">
+                <div class="feature-card-header">
+                  <label for="inputK" class="feature-title">Potassium (K)</label>
+                  <span class="source-tag manual-tag" id="tagSourceK">Manual Entry</span>
+                </div>
+                <div class="feature-input-row">
+                  <input type="number" step="1" min="5" max="205" id="inputK" class="feature-field" placeholder="e.g. 43" required />
+                  <span class="feature-unit">kg/ha</span>
+                </div>
+                <div class="feature-hint">Dataset range: 5 – 205 kg/ha</div>
+                <div class="feature-warning" id="warnK"></div>
+              </div>
+
+              <!-- 4. Temperature -->
+              <div class="feature-input-card feature-sensor-card">
+                <div class="feature-card-header">
+                  <label for="inputTemp" class="feature-title">Ambient Temperature</label>
+                  <div style="display:flex; gap:6px;">
+                    <span class="source-tag sensor-tag" id="tagSourceTemp">DHT11 Sensor</span>
+                    <button type="button" class="btn-micro-toggle" id="btnToggleTempOverride" onclick="toggleTempOverride()" title="Toggle manual temperature override">Override</button>
+                  </div>
+                </div>
+                <div class="feature-input-row">
+                  <input type="number" step="0.1" min="8.8" max="43.7" id="inputTemp" class="feature-field" placeholder="e.g. 25.4" required />
+                  <span class="feature-unit">°C</span>
+                </div>
+                <div class="feature-hint">Dataset range: 8.8 – 43.7 °C</div>
+                <div class="feature-warning" id="warnTemp"></div>
+              </div>
+
+              <!-- 5. Humidity -->
+              <div class="feature-input-card feature-sensor-card">
+                <div class="feature-card-header">
+                  <label for="inputHum" class="feature-title">Relative Humidity</label>
+                  <div style="display:flex; gap:6px;">
+                    <span class="source-tag sensor-tag" id="tagSourceHum">DHT11 Sensor</span>
+                    <button type="button" class="btn-micro-toggle" id="btnToggleHumOverride" onclick="toggleHumOverride()" title="Toggle manual humidity override">Override</button>
+                  </div>
+                </div>
+                <div class="feature-input-row">
+                  <input type="number" step="0.1" min="14.3" max="100.0" id="inputHum" class="feature-field" placeholder="e.g. 62.0" required />
+                  <span class="feature-unit">%</span>
+                </div>
+                <div class="feature-hint">Dataset range: 14.3 – 100.0 %</div>
+                <div class="feature-warning" id="warnHum"></div>
+              </div>
+
+              <!-- 6. Soil pH -->
+              <div class="feature-input-card">
+                <div class="feature-card-header">
+                  <label for="inputPh" class="feature-title">Soil pH</label>
+                  <span class="source-tag manual-tag" id="tagSourcePh">Manual Entry</span>
+                </div>
+                <div class="feature-input-row">
+                  <input type="number" step="0.1" min="3.5" max="9.9" id="inputPh" class="feature-field" placeholder="e.g. 6.5" required />
+                  <span class="feature-unit">pH</span>
+                </div>
+                <div class="feature-hint">Dataset range: 3.5 – 9.9 pH</div>
+                <div class="feature-warning" id="warnPh"></div>
+              </div>
+
+              <!-- 7. Rainfall -->
+              <div class="feature-input-card">
+                <div class="feature-card-header">
+                  <label for="inputRain" class="feature-title">Rainfall</label>
+                  <span class="source-tag manual-tag" id="tagSourceRain">Manual Entry</span>
+                </div>
+                <div class="feature-input-row">
+                  <input type="number" step="0.1" min="20.2" max="298.6" id="inputRain" class="feature-field" placeholder="e.g. 202.9" required />
+                  <span class="feature-unit">mm</span>
+                </div>
+                <div class="feature-hint">Dataset range: 20.2 – 298.6 mm</div>
+                <div class="feature-warning" id="warnRain"></div>
+              </div>
+            </div>
+
+            <!-- Submit Button Area -->
+            <div class="predict-actions-row">
+              <button type="submit" id="btnPredictCrop" class="btn-predict-primary">
+                <span id="btnPredictSpinner" class="btn-spinner" style="display:none;"></span>
+                <span id="btnPredictText">Predict Optimal Crop on ESP32</span>
+              </button>
+              <button type="button" class="btn-clean-action" onclick="resetCropForm()">Reset Inputs</button>
+            </div>
+          </form>
+
+          <!-- Recommendation Result Card Area -->
+          <div id="predictionResultArea" style="display: none; margin-top: 24px;">
+            <div class="result-hero-card">
+              <div class="result-header">
+                <div>
+                  <div class="result-super-title">ESP32 ON-DEVICE PREDICTION RESULT</div>
+                  <h3 class="result-crop-name" id="resCropName">Rice</h3>
+                </div>
+                <div class="result-badge-purity">
+                  <span class="purity-title">Leaf Purity Score</span>
+                  <span class="purity-number" id="resPurityScore">100%</span>
+                  <span class="purity-sub">(Decision Tree Leaf)</span>
+                </div>
+              </div>
+
+              <div class="result-details-grid">
+                <div class="detail-pill">
+                  <span class="detail-label">Model Engine:</span>
+                  <strong id="resModelVersion">CROP-SMART-CropDecisionTree-v2.0</strong>
+                </div>
+                <div class="detail-pill">
+                  <span class="detail-label">Path Depth:</span>
+                  <strong id="resPathDepth">7 comparisons</strong>
+                </div>
+                <div class="detail-pill">
+                  <span class="detail-label">Validation Status:</span>
+                  <strong class="text-emerald" id="resValidStatus">All 7 features verified</strong>
+                </div>
+                <div class="detail-pill">
+                  <span class="detail-label">Inference Target:</span>
+                  <strong id="resInferenceTarget">Local ESP32 Node</strong>
+                </div>
+              </div>
+
+              <!-- Crop Agronomic Profile Info -->
+              <div class="crop-agronomic-profile" id="resCropProfile">
+                <!-- Dynamically populated agronomic description -->
+              </div>
+
+              <!-- Warnings List (if any out-of-bounds) -->
+              <div id="resWarningsBox" class="result-warnings-box" style="display:none;">
+                <strong>Input Range Advisory:</strong>
+                <ul id="resWarningsList"></ul>
+              </div>
+
+              <!-- Agronomic Disclaimer -->
+              <div class="result-disclaimer">
+                <strong>Agronomic Notice:</strong> This recommendation is generated from mathematical decision boundaries derived from 2,200 verified agricultural records. Regional soil micro-nutrients, market demand, seed variety, and irrigation infrastructure must be evaluated before sowing.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- SECTION 4: SOIL ANALYTICS                                      -->
+      <!-- ============================================================== -->
+      <section id="tab-soil" class="tab-view">
+        <div class="card-section">
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-heading">Soil Moisture Analytics</h2>
+              <p class="section-sub">Capacitive sensor calibration, condition bands, and moisture trend curves</p>
+            </div>
+          </div>
+
+          <div class="lower-grid">
+            <!-- Soil Condition Card -->
+            <div class="metric-card">
+              <div class="metric-card-header"><span class="metric-label">Capacitive Sensor Status</span></div>
+              <div class="metric-card-body">
+                <div class="metric-icon-box blue-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <span id="soilAnalyticsPercent" class="metric-card-value">--%</span>
+                </div>
+              </div>
+              <div class="metric-card-footer">
+                <span>Status: <strong id="soilAnalyticsCondition">--</strong></span>
+                <span>Pin: GPIO 34 (ADC1)</span>
+              </div>
+            </div>
+
+            <!-- Calibration Card -->
+            <div class="metric-card">
+              <div class="metric-card-header"><span class="metric-label">ADC Calibration Counts</span></div>
+              <div class="metric-card-body">
+                <div class="metric-icon-box amber-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+                  </svg>
+                </div>
+                <div>
+                  <span id="soilAnalyticsRaw" class="metric-card-value">--</span><span class="metric-unit">counts</span>
+                </div>
+              </div>
+              <div class="metric-card-footer">
+                <span>Dry Air: 3000 | Saturated Water: 1300</span>
+              </div>
+            </div>
+
+            <!-- Moisture Band Card -->
+            <div class="metric-card">
+              <div class="metric-card-header"><span class="metric-label">Soil State Band</span></div>
+              <div class="metric-card-body">
+                <div class="metric-icon-box emerald-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                  </svg>
+                </div>
+                <div>
+                  <span id="soilAnalyticsBand" class="metric-card-value" style="font-size:1.4rem;">--</span>
+                </div>
+              </div>
+              <div class="metric-card-footer">
+                <span>Healthy Root Range: 40% – 70%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- SECTION 5: ENVIRONMENTAL ANALYTICS                             -->
+      <!-- ============================================================== -->
+      <section id="tab-environment" class="tab-view">
+        <div class="card-section">
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-heading">Microclimate & Environmental Analytics</h2>
+              <p class="section-sub">Ambient thermal stability, relative humidity, and atmospheric comfort indices</p>
+            </div>
+          </div>
+
+          <div class="lower-grid">
+            <div class="metric-card">
+              <div class="metric-card-header"><span class="metric-label">Ambient Temperature</span></div>
+              <div class="metric-card-body">
+                <div class="metric-icon-box amber-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <span id="envAnalyticsTemp" class="metric-card-value">--</span><span class="metric-unit">°C</span>
+                </div>
+              </div>
+              <div class="metric-card-footer">
+                <span>DHT11 Sensor on GPIO 4</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-card-header"><span class="metric-label">Relative Humidity</span></div>
+              <div class="metric-card-body">
+                <div class="metric-icon-box emerald-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <span id="envAnalyticsHum" class="metric-card-value">--</span><span class="metric-unit">%</span>
+                </div>
+              </div>
+              <div class="metric-card-footer">
+                <span>Optimal crop humidity: 50 – 80%</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-card-header"><span class="metric-label">Vapor Pressure Deficit (VPD)</span></div>
+              <div class="metric-card-body">
+                <div class="metric-icon-box purple-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/>
+                  </svg>
+                </div>
+                <div>
+                  <span id="envAnalyticsVpd" class="metric-card-value">--</span><span class="metric-unit">kPa</span>
+                </div>
+              </div>
+              <div class="metric-card-footer">
+                <span>Transpiration Stress Indicator</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- SECTION 6: ML MODEL INFORMATION                                -->
+      <!-- ============================================================== -->
+      <section id="tab-model" class="tab-view">
+        <div class="card-section">
+          <div class="section-header-row">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <h2 class="section-heading">Machine Learning Model Architecture</h2>
+                <span class="badge-ai-pill">ESP32 Native Flash</span>
+              </div>
+              <p class="section-sub">Trained Decision Tree Classifier optimized for embedded microcontrollers</p>
+            </div>
+            <div class="model-badge-box">
+              <span class="tag-status-pill green-pill">Zero RAM Allocation</span>
+              <span class="tag-status-pill blue-pill">Execution: &lt;1 µs</span>
+            </div>
+          </div>
+
+          <!-- Model Specs KPI Cards -->
+          <div class="model-kpi-grid">
+            <div class="model-kpi-card">
+              <span class="kpi-title">Test Accuracy</span>
+              <span class="kpi-value text-emerald">97.95%</span>
+              <span class="kpi-sub">431 / 440 test samples</span>
+            </div>
+            <div class="model-kpi-card">
+              <span class="kpi-title">5-Fold CV Accuracy</span>
+              <span class="kpi-value text-blue">98.52%</span>
+              <span class="kpi-sub">&plusmn; 0.68% stratified split</span>
+            </div>
+            <div class="model-kpi-card">
+              <span class="kpi-title">Macro F1-Score</span>
+              <span class="kpi-value text-purple">0.9794</span>
+              <span class="kpi-sub">Balanced across all 22 crops</span>
+            </div>
+            <div class="model-kpi-card">
+              <span class="kpi-title">Decision Nodes</span>
+              <span class="kpi-value">75</span>
+              <span class="kpi-sub">Max depth: 13 comparisons</span>
+            </div>
+            <div class="model-kpi-card">
+              <span class="kpi-title">Flash Memory Size</span>
+              <span class="kpi-value">~1.2 KB</span>
+              <span class="kpi-sub">0.09% of ESP32 Flash</span>
+            </div>
+            <div class="model-kpi-card">
+              <span class="kpi-title">Inference Latency</span>
+              <span class="kpi-value">&lt; 1 µs</span>
+              <span class="kpi-sub">Xtensa dual-core @ 240MHz</span>
+            </div>
+          </div>
+
+          <!-- 22 Supported Crop Classes Grid -->
+          <div style="margin-top:24px;">
+            <h3 class="subsection-title">22 Supported Crop Categories:</h3>
+            <div class="crop-tags-container" id="supportedCropsList">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Confusion Matrix Heatmap -->
+          <div style="margin-top:28px;">
+            <div class="section-header-row">
+              <div>
+                <h3 class="subsection-title">Evaluation Confusion Matrix (440 Test Samples)</h3>
+                <p class="section-sub">Diagonal cells indicate correct classification. Off-diagonal cells indicate confusion.</p>
+              </div>
+            </div>
+            <div class="matrix-scroll-wrapper" id="confusionMatrixContainer">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- SECTION 7: DEVICE MANAGEMENT                                   -->
+      <!-- ============================================================== -->
+      <section id="tab-device" class="tab-view">
+        <div class="card-section">
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-heading">ESP32 Hardware & Network Diagnostics</h2>
+              <p class="section-sub">Pinout assignments, Wi-Fi SoftAP status, and remote hardware actuators</p>
+            </div>
+          </div>
+
+          <div class="lower-grid">
+            <!-- Hardware Pinout Table Card -->
+            <div class="hardware-card">
+              <h3 class="subsection-title">Hardware Pin Assignments (DevKit V1)</h3>
+              <table class="modern-data-table" style="margin-top:12px;">
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th>ESP32 Pin</th>
+                    <th>Function</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>DHT11 Sensor</strong></td>
+                    <td><code>GPIO 4</code></td>
+                    <td>Digital I/O</td>
+                    <td>Ambient temp & humidity</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Capacitive Soil</strong></td>
+                    <td><code>GPIO 34</code></td>
+                    <td>ADC1_CH6</td>
+                    <td>Wi-Fi safe 12-bit analog input</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Onboard Blue LED</strong></td>
+                    <td><code>GPIO 2</code></td>
+                    <td>Digital Output</td>
+                    <td>Status indicator & remote toggle</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Wi-Fi SoftAP Diagnostics Card -->
+            <div class="hardware-card">
+              <h3 class="subsection-title">Standalone Wi-Fi SoftAP</h3>
+              <div class="diagnostic-list" style="margin-top:12px;">
+                <div class="diag-row">
+                  <span>SoftAP Network SSID:</span>
+                  <strong>soil</strong>
+                </div>
+                <div class="diag-row">
+                  <span>SoftAP Password:</span>
+                  <strong>12345678</strong>
+                </div>
+                <div class="diag-row">
+                  <span>ESP32 Gateway IP:</span>
+                  <strong>192.168.4.1</strong>
+                </div>
+                <div class="diag-row">
+                  <span>Connected Stations:</span>
+                  <strong id="diagConnectedClients">1</strong>
+                </div>
+                <div class="diag-row">
+                  <span>Device Uptime:</span>
+                  <strong id="diagUptime">--</strong>
+                </div>
+              </div>
+
+              <!-- Remote Hardware LED Control Button -->
+              <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-subtle);">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <div style="font-weight:600; font-size:0.9rem;">Onboard LED (GPIO 2)</div>
+                    <div style="font-size:0.75rem; color:var(--text-muted);" id="deviceLedStatusText">Current state: OFF</div>
+                  </div>
+                  <button id="deviceLedBtn" class="btn-clean-action" onclick="toggleLed()">Toggle LED</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- SECTION 8: SETTINGS                                            -->
+      <!-- ============================================================== -->
+      <section id="tab-settings" class="tab-view">
+        <div class="card-section">
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-heading">Dashboard Configuration & Calibration</h2>
+              <p class="section-sub">Manage network endpoints, polling intervals, and capacitive sensor thresholds</p>
+            </div>
+          </div>
+
+          <div class="settings-form-wrapper">
+            <div class="settings-group">
+              <label for="ipInputSettings" class="settings-label">ESP32 Target Node Address:</label>
+              <div style="display:flex; gap:10px; max-width:480px;">
+                <input type="text" id="ipInputSettings" class="feature-field" placeholder="http://192.168.4.1" />
+                <button class="header-btn header-btn-primary" onclick="saveEsp32Ip(document.getElementById('ipInputSettings').value)">Save Node</button>
+              </div>
+              <div class="feature-hint" style="margin-top:6px;">Default SoftAP address: <code>http://192.168.4.1</code></div>
+            </div>
+
+            <div class="settings-group" style="margin-top:20px;">
+              <label for="selectPollInterval" class="settings-label">Telemetry Polling Interval:</label>
+              <select id="selectPollInterval" class="feature-field" style="max-width:260px;" onchange="changePollInterval(this.value)">
+                <option value="1000">1.0 second (High frequency)</option>
+                <option value="2000" selected>2.0 seconds (Recommended)</option>
+                <option value="5000">5.0 seconds (Power saver)</option>
+                <option value="0">Manual only (Pause polling)</option>
+              </select>
+            </div>
+
+            <div class="settings-group" style="margin-top:24px; padding-top:20px; border-top:1px solid var(--border-subtle);">
+              <h3 class="subsection-title">Data Storage & Session Reset</h3>
+              <p class="section-sub" style="margin-bottom:12px;">Clear local telemetry cache and restore default settings.</p>
+              <button class="btn-clean-action" onclick="resetAllSettings()">Clear Cached Session Data</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "soil-iot-mock-server",
+  "version": "3.0.0",
+  "description": "Local mock HTTP server for ESP32 Soil Monitor testing",
+  "main": "mock_esp32_http_server.js",
+  "scripts": {
+    "start": "node mock_esp32_http_server.js"
+  },
+  "author": "",
+  "license": "MIT"
+}
