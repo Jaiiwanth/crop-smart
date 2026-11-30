@@ -1,4 +1,13 @@
-# CROP SMART — AI-Powered Smart Agriculture System
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/Jaiiwanth/jaiiwanth/main/assets/crop-smart.png" alt="ＣＲＯＰ ＳＭＡＲＴ // FIELD INTELLIGENCE SYSTEM — cyberpunk project banner" width="100%" />
+
+<h1>ＣＲＯＰ ＳＭＡＲＴ // FIELD INTELLIGENCE SYSTEM</h1>
+<sub>ＥＮＧＩＮＥＥＲＩＮＧ // ＢＵＩＬＤ // ＥＸＰＥＲＩＭＥＮＴ</sub>
+
+</div>
+
+---
 
 **CROP SMART** is an enterprise-grade, offline-capable smart agriculture monitoring and on-device crop recommendation system powered by an **ESP32 microcontroller** and a trained **Decision Tree Machine Learning classifier** running locally in microcontroller flash memory.
 
@@ -6,7 +15,7 @@ The system requires **no internet connection, no external servers, no cloud APIs
 
 ---
 
-## 1. System Architecture
+## ◈ ＳＹＳＴＥＭ ＡＲＣＨＩＴＥＣＴＵＲＥ
 
 ```text
  ┌────────────────────────────────────────────────────────────────────────────────┐
@@ -51,7 +60,7 @@ The system requires **no internet connection, no external servers, no cloud APIs
 
 ---
 
-## 2. Hardware Wiring & Pin Assignments
+## ◈ ＨＡＲＤＷＡＲＥ ＷＩＲＩＮＧ & ＰＩＮ ＡＳＳＩＧＮＭＥＮＴＳ
 
 > [!IMPORTANT]
 > **ADC1 Requirement**: Capacitive soil moisture sensors **MUST** be connected to an **ADC1** pin (GPIO 32–39). **ADC2** pins cannot perform analog reads (`analogRead()`) when the ESP32 Wi-Fi radio is active. This firmware uses **GPIO 34 (ADC1 Channel 6)**.
@@ -68,7 +77,7 @@ The system requires **no internet connection, no external servers, no cloud APIs
 
 ---
 
-## 3. Sensor Integrity & Input Validation Protocol
+## ◈ ＳＥＮＳＯＲ ＩＮＴＥＧＲＩＴＹ & ＩＮＰＵＴ ＶＡＬＩＤＡＴＩＯＮ ＰＲＯＴＯＣＯＬ
 
 The physical sensors installed on the hardware node measure **Temperature**, **Humidity**, and **Capacitive Soil Moisture**.
 
@@ -81,7 +90,7 @@ The Crop Recommendation Machine Learning model requires **7 input features**:
 6. **Soil pH** *(pH units)*
 7. **Rainfall** *(mm)*
 
-### Strict Data Integrity Rules:
+### ◈ ＳＴＲＩＣＴ ＤＡＴＡ ＩＮＴＥＧＲＩＴＹ ＲＵＬＥＳ:
 - **Never Substitute Soil Moisture for Rainfall**: Soil moisture is root-zone water retention; rainfall is meteorological precipitation in millimeters.
 - **Never Fabricate NPK or pH**: The ESP32 does not possess physical NPK or pH probes. The system **never invents** values or silently defaults to zeros.
 - **Automated Sensor Population**: Temperature and humidity are automatically populated into the recommendation workspace from live ESP32 readings.
@@ -91,12 +100,12 @@ The Crop Recommendation Machine Learning model requires **7 input features**:
 
 ---
 
-## 4. Machine Learning Model Development & Benchmark
+## ◈ ＭＡＣＨＩＮＥ ＬＥＡＲＮＩＮＧ ＭＯＤＥＬ ＤＥＶＥＬＯＰＭＥＮＴ & ＢＥＮＣＨＭＡＲＫ
 
 The model was trained on the standard `Crop_recommendation.csv` dataset containing **2,200 agricultural records** across **22 crop categories**:
 > *apple, banana, blackgram, chickpea, coconut, coffee, cotton, grapes, jute, kidneybeans, lentil, maize, mango, mothbeans, mungbean, muskmelon, orange, papaya, pigeonpeas, pomegranate, rice, watermelon.*
 
-### Model Comparison & Evaluation (5-Fold Stratified Cross-Validation):
+### ◈ ＭＯＤＥＬ ＣＯＭＰＡＲＩＳＯＮ & ＥＶＡＬＵＡＴＩＯＮ (５-ＦＯＬＤ ＳＴＲＡＴＩＦＩＥＤ ＣＲＯＳＳ-ＶＡＬＩＤＡＴＩＯＮ):
 
 | Classifier Candidate | Nodes / Trees | Test Accuracy | 5-Fold CV Accuracy | Macro F1 | Flash Size | Heap RAM | Inference Latency |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -109,7 +118,7 @@ The model was trained on the standard `Crop_recommendation.csv` dataset containi
 | Extra Trees (15 Trees) | 15 trees | 99.09% | 99.18% $\pm$ 0.38% | 0.9908 | ~22 KB | ~3 KB | ~90 µs |
 | Gaussian Naive Bayes | Baseline | 99.32% | 99.27% $\pm$ 0.40% | 0.9931 | ~2.5 KB | Float matrix | ~85 µs |
 
-### Selection Rationale:
+### ◈ ＳＥＬＥＣＴＩＯＮ ＲＡＴＩＯＮＡＬＥ:
 The **Decision Tree Classifier (Full)** was selected as the optimal production model for on-device ESP32 deployment:
 1. **Exceptional Accuracy**: Achieved **97.95% test accuracy** (431 / 440 test samples) and **98.52% cross-validation accuracy**.
 2. **Deterministic & Static**: Compiles directly into nested `if-else` branch logic in C++ flash memory.
@@ -119,7 +128,7 @@ The **Decision Tree Classifier (Full)** was selected as the optimal production m
 
 ---
 
-## 5. Dashboard User Interface (8 Navigation Sections)
+## ◈ ＤＡＳＨＢＯＡＲＤ ＵＳＥＲ ＩＮＴＥＲＦＡＣＥ (８ ＮＡＶＩＧＡＴＩＯＮ ＳＥＣＴＩＯＮＳ)
 
 Inspired by professional enterprise analytics design languages, the dashboard features a clean slate-grey canvas, high-contrast white metric cards, vibrant blue accents, circular SVG gauges, and 8 dedicated workspaces:
 
@@ -134,7 +143,7 @@ Inspired by professional enterprise analytics design languages, the dashboard fe
 
 ---
 
-## 6. Standalone Offline Operation (Mobile Field Workflow)
+## ◈ ＳＴＡＮＤＡＬＯＮＥ ＯＦＦＬＩＮＥ ＯＰＥＲＡＴＩＯＮ (ＭＯＢＩＬＥ ＦＩＥＬＤ ＷＯＲＫＦＬＯＷ)
 
 Follow these steps to operate the system in an agricultural field without internet:
 
@@ -156,9 +165,9 @@ Follow these steps to operate the system in an agricultural field without intern
 
 ---
 
-## 7. Arduino IDE Firmware Upload Instructions
+## ◈ ＡＲＤＵＩＮＯ ＩＤＥ ＦＩＲＭＷＡＲＥ ＵＰＬＯＡＤ ＩＮＳＴＲＵＣＴＩＯＮＳ
 
-### Prerequisites
+### ◈ ＰＲＥＲＥＱＵＩＳＩＴＥＳ
 1. Install [Arduino IDE 2.x](https://www.arduino.cc/en/software).
 2. Install the **ESP32 Board Package**:
    - Go to **File -> Preferences**.
@@ -169,7 +178,7 @@ Follow these steps to operate the system in an agricultural field without intern
    - Go to **Tools -> Manage Libraries...**
    - Search for `DHT sensor library` by Adafruit and install it (along with `Adafruit Unified Sensor`).
 
-### Flashing Steps
+### ◈ ＦＬＡＳＨＩＮＧ ＳＴＥＰＳ
 1. Connect your ESP32 board to your computer via micro-USB.
 2. Open either:
    - **Modular Firmware**: [`firmware/esp32_soil_iot/esp32_soil_iot.ino`](firmware/esp32_soil_iot/esp32_soil_iot.ino)
@@ -198,21 +207,21 @@ Follow these steps to operate the system in an agricultural field without intern
 
 ---
 
-## 8. Local Development & Automated Testing
+## ◈ ＬＯＣＡＬ ＤＥＶＥＬＯＰＭＥＮＴ & ＡＵＴＯＭＡＴＥＤ ＴＥＳＴＩＮＧ
 
-### 8.1. Start the Ubuntu Dev Server
+### ◈ １. ＳＴＡＲＴ ＴＨＥ ＵＢＵＮＴＵ ＤＥＶ ＳＥＲＶＥＲ
 ```bash
 npm start
 ```
 Starts the local dashboard server on `http://localhost:3000/`.
 
-### 8.2. Start the Simulated Mock Node
+### ◈ ２. ＳＴＡＲＴ ＴＨＥ ＳＩＭＵＬＡＴＥＤ ＭＯＣＫ ＮＯＤＥ
 ```bash
 npm run mock
 ```
 Simulates an ESP32 on `http://localhost:8080/` with fluctuating sensor readings and full JavaScript crop recommendation engine.
 
-### 8.3. Run the Automated Integration Test Suite
+### ◈ ３. ＲＵＮ ＴＨＥ ＡＵＴＯＭＡＴＥＤ ＩＮＴＥＧＲＡＴＩＯＮ ＴＥＳＴ ＳＵＩＴＥ
 ```bash
 npm test
 ```
@@ -229,7 +238,7 @@ Executes all 13 automated tests covering:
 - Actuator control (`/api/led`)
 - Offline resilience and gateway timeout handling
 
-### 8.4. Verify Desktop C++ Inference
+### ◈ ４. ＶＥＲＩＦＹ ＤＥＳＫＴＯＰ Ｃ++ ＩＮＦＥＲＥＮＣＥ
 ```bash
 g++ -O2 ml/verify_c_model.cpp -o ml/verify_c_model
 ./ml/verify_c_model
@@ -238,7 +247,7 @@ Evaluates the C/C++ header `crop_model.h` across all 2,200 records in `Crop_reco
 
 ---
 
-## 9. Project Directory Layout
+## ◈ ＰＲＯＪＥＣＴ ＤＩＲＥＣＴＯＲＹ ＬＡＹＯＵＴ
 
 ```
 .
@@ -280,7 +289,7 @@ Evaluates the C/C++ header `crop_model.h` across all 2,200 records in `Crop_reco
 
 ---
 
-## 10. Known Limitations & Future Hardware Upgrades
+## ◈ ＫＮＯＷＮ ＬＩＭＩＴＡＴＩＯＮＳ & ＦＵＴＵＲＥ ＨＡＲＤＷＡＲＥ ＵＰＧＲＡＤＥＳ
 
 1. **Hardware Sensor Coverage**: The current physical hardware only directly measures ambient temperature, humidity, and capacitive soil moisture. Soil Nitrogen, Phosphorus, Potassium, and Soil pH require optical or electrochemical sensor probes (e.g., RS485 Modbus NPK soil sensors).
 2. **Rainfall Measurement**: Rainfall is entered manually based on local meteorological forecasts or tipping-bucket rain gauges. Capacitive soil moisture cannot substitute for rainfall.
